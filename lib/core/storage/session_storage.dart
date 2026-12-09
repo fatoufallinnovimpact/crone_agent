@@ -94,6 +94,8 @@ class SessionStorage {
     return _memAccessToken;
   }
 
+  Future<String?> getRefreshToken() => readSecure(StorageKeys.refreshToken);
+
   Future<String> getTokenType() async {
     if (_memTokenType != null && _memTokenType!.isNotEmpty) {
       return _memTokenType!;

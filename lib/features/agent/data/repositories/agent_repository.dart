@@ -12,6 +12,7 @@ import '../models/cash_operation_result_model.dart';
 import '../models/cash_operation_type.dart';
 import '../models/commission_item_model.dart';
 import '../models/commission_period.dart';
+import '../models/notification_item_model.dart';
 import '../models/qr_scan_result_model.dart';
 
 abstract class AgentRepository {
@@ -34,6 +35,13 @@ abstract class AgentRepository {
   Future<Uint8List> downloadReceiptPdf(String transactionId);
 
   Future<QrScanResultModel> scanQrCode(String rawPayload);
+
+  Future<List<NotificationItemModel>> getNotifications({
+    int page = 0,
+    int size = AppConfig.transactionsPageSize,
+  });
+
+  Future<void> markNotificationRead(String notificationId);
 
   Future<void> sendReceipt({
     required String transactionId,
@@ -80,15 +88,39 @@ class AgentRepositoryImpl implements AgentRepository {
     int page = 0,
     int size = AppConfig.transactionsPageSize,
     CommissionPeriod? period,
-  }) {
-    String? from;
-    String? to;
-    if (period != null) {
-      final (start, end) = period.range(DateTime.now());
-      from = Formatters.apiDate(start);
-      to = Formatters.apiDate(end);
+  }) async {
+    if (period == null) {
+      return _remote.getTransactions(page: page, size: size);
     }
-    return _remote.getTransactions(page: page, size: size, from: from, to: to);
+
+    final (start, end) = period.range(DateTime.now());
+    // 1. Format ISO-8601 UTC (Instant / OffsetDateTime Spring Boot)
+    try {
+      return await _remote.getTransactions(
+        page: page,
+        size: size,
+        from: start.toUtc().toIso8601String(),
+        to: end.toUtc().toIso8601String(),
+      );
+    } catch (_) {}
+
+    // 2. Format date simple yyyy-MM-dd
+    try {
+      return await _remote.getTransactions(
+        page: page,
+        size: size,
+        from: Formatters.apiDate(start),
+        to: Formatters.apiDate(end),
+      );
+    } catch (_) {}
+
+    // 3. Fallback garanti : récupération + filtrage local strict sur [start, end]
+    final all = await _remote.getTransactions(page: page, size: size);
+    return all.where((tx) {
+      final dt = tx.effectiveDate?.toLocal();
+      if (dt == null) return false;
+      return !dt.isBefore(start) && !dt.isAfter(end);
+    }).toList();
   }
 
   @override
@@ -102,6 +134,17 @@ class AgentRepositoryImpl implements AgentRepository {
   @override
   Future<QrScanResultModel> scanQrCode(String rawPayload) =>
       _remote.scanQrCode(rawPayload);
+
+  @override
+  Future<List<NotificationItemModel>> getNotifications({
+    int page = 0,
+    int size = AppConfig.transactionsPageSize,
+  }) =>
+      _remote.getNotifications(page: page, size: size);
+
+  @override
+  Future<void> markNotificationRead(String notificationId) =>
+      _remote.markNotificationRead(notificationId);
 
   @override
   Future<void> sendReceipt({

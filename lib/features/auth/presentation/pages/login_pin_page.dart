@@ -16,6 +16,7 @@ import '../../domain/bloc/login_bloc.dart';
 import '../widgets/access_denied_dialog.dart';
 import '../widgets/biometric_opt_in_sheet.dart';
 import '../widgets/biometric_ui.dart';
+import 'forgot_pin_page.dart';
 import 'login_phone_page.dart';
 
 /// Étape 2 : saisie du PIN (4 chiffres) ou connexion biométrique.
@@ -209,6 +210,19 @@ class LoginPinPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: AppDimens.space12),
+                    TextButton(
+                      onPressed: state.isLocked || state.phone.isEmpty
+                          ? null
+                          : () => Navigator.of(context).push(
+                                AppRoutes.slide(
+                                  ForgotPinPage(phone: state.phone),
+                                ),
+                              ),
+                      child: Text(
+                        'auth.forgot_pin'.tr(),
+                        style: AppTextStyles.link,
+                      ),
+                    ),
                     TextButton(
                       onPressed: state.isLocked
                           ? null

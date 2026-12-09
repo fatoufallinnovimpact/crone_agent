@@ -140,6 +140,8 @@ class CommissionsBloc extends Bloc<CommissionsEvent, CommissionsState> {
             .then<List<AgentTransactionModel>>((v) => v)
             .catchError((_) => <AgentTransactionModel>[]),
       ]);
+      // Ignorer la réponse si l'utilisateur a déjà changé de période entre-temps.
+      if (state.period != period) return;
       emit(state.copyWith(
         status: CommissionsStatus.loaded,
         items: results[0] as List<CommissionItemModel>,

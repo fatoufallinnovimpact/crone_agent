@@ -1,4 +1,4 @@
-package com.example.crone_agent
+package com.innovimpactafrica.croneagent
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

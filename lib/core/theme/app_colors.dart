@@ -55,12 +55,39 @@ class AppColors {
   // ── Opacités récurrentes ─────────────────────────────────────────────────
   static const Color greenBg15 = Color(0x267EC820);
   static const Color greenBg8 = Color(0x147EC820);
+  static const Color selectedCardBg = Color(0x33D9E89B);
   static const Color whiteBg10 = Color(0x1AFFFFFF);
   static const Color whiteBg20 = Color(0x33FFFFFF);
   static const Color whiteBg70 = Color(0xB3FFFFFF);
   static const Color navyLightBg10 = Color(0x1A2E3F9E);
   static const Color amberBg15 = Color(0x26FFB020);
   static const Color dangerBg8 = Color(0x14E04040);
+  static const Color dangerBg12 = Color(0x1FE04040);
+  static const Color dangerBorderLight = Color(0x14FA0A28);
+
+  // ── OTP, PIN modal & appareils (identiques à Crone Marchand) ─────────────
+  static const Color textDark = Color(0xFF212121);
+  static const Color successStep = Color(0xFF111827);
+  static const Color otpActiveBg = Color(0x80D9E89B);
+  static const Color waButtonBg = Color(0x33D9E89B);
+  static const Color waButtonBorder = Color(0x1AD9E89B);
+  static const Color smsButtonBg = Color(0x142C7BE5);
+  static const Color smsButtonBorder = Color(0x0A2C7BE5);
+  static const Color pinKeyBg = Color(0xFFF8FAFC);
+  static const Color pinDotBorder = Color(0xFFCBCBCB);
+  static const Color recapDivider = Color(0xFFF1F2F6);
+  static const Color sandglassBg = Color(0x14F5A623);
+  static const Color deviceCurrentBg = Color(0x140360A5);
+  static const Color deviceOtherBg = Color(0xFFF0F0F0);
+
+  // ── KYC (identiques à Crone Marchand) ────────────────────────────────────
+  static const Color kycIconBg = Color(0xFFE6F1FB);
+  static const Color kycIconBlue = Color(0xFF0360A5);
+  static const Color kycScannerBg = Color(0xFF333333);
+  static const Color kycCaptureInner = Color(0xFFDCD5D8);
+  static const Color pendingCircleOuter = Color(0x267EC820);
+  static const Color pendingCardBg = Color(0x1AFFFFFF);
+  static const Color pendingSubtitle = Color(0xFFB8C0E0);
 
   // ── Tokens sémantiques ───────────────────────────────────────────────────
   static const Color headerBg = primary;

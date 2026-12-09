@@ -53,6 +53,23 @@ class Formatters {
 
   static String apiDate(DateTime dt) => _apiDate.format(dt);
 
+  /// Normalise une date `dd-MM-yyyy` / `dd/MM/yyyy` / `yyyy-MM-dd` en ISO `yyyy-MM-dd`.
+  static String? toIsoDate(String? raw) {
+    if (raw == null) return null;
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) return null;
+    if (RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(trimmed)) return trimmed;
+    final match = RegExp(r'^(\d{2})[-/](\d{2})[-/](\d{4})$').firstMatch(trimmed);
+    if (match != null) {
+      return '${match.group(3)}-${match.group(2)}-${match.group(1)}';
+    }
+    final parsed = DateTime.tryParse(trimmed);
+    return parsed != null ? apiDate(parsed) : null;
+  }
+
+  static String displayDate(DateTime dt) =>
+      DateFormat('dd/MM/yyyy').format(dt.toLocal());
+
   static String displayDateTime(DateTime dt) =>
       _displayDateTime.format(dt.toLocal());
 

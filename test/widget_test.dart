@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:crone_agent/core/services/push_notification_service.dart';
 import 'package:crone_agent/core/utils/formatters.dart';
 import 'package:crone_agent/core/utils/jwt_utils.dart';
 import 'package:crone_agent/features/agent/data/models/agent_account_model.dart';
@@ -9,6 +10,7 @@ import 'package:crone_agent/features/agent/data/models/agent_profile_model.dart'
 import 'package:crone_agent/features/agent/data/models/agent_transaction_model.dart';
 import 'package:crone_agent/features/agent/data/models/cash_operation_result_model.dart';
 import 'package:crone_agent/features/agent/data/models/commission_item_model.dart';
+import 'package:crone_agent/features/agent/data/models/notification_item_model.dart';
 import 'package:crone_agent/features/agent/data/models/qr_scan_result_model.dart';
 import 'package:crone_agent/features/auth/data/models/user_profile_model.dart';
 
@@ -203,5 +205,35 @@ void main() {
     expect(res, isNotNull);
     expect(res!.displayName, 'Maimouna Alioune DIAGNE');
     expect(res.unmaskedLocalPhone, '779947443');
+  });
+
+  test('NotificationItemModel parse GET /notifications (paginé)', () {
+    final list = NotificationItemModel.listFromEnvelope({
+      'success': true,
+      'data': {
+        'content': [
+          {
+            'id': 'notif-1',
+            'title': 'Cash-in effectué',
+            'message': 'Dépôt de 5 000 FCFA validé',
+            'isRead': false,
+            'createdAt': '2026-12-09T10:20:00Z',
+          },
+        ],
+      },
+    });
+    expect(list.length, 1);
+    expect(list.first.id, 'notif-1');
+    expect(list.first.isRead, isFalse);
+    expect(list.first.copyWith(isRead: true).isRead, isTrue);
+  });
+
+  test('PushNotificationService utilise le topic crone_user_{uuid}', () {
+    expect(
+      PushNotificationService.formatUserTopic(
+        'dfa8b3c8-95e6-489c-9560-4897e2cce5df',
+      ),
+      'crone_user_dfa8b3c8-95e6-489c-9560-4897e2cce5df',
+    );
   });
 }

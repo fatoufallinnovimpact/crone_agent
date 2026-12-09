@@ -6,6 +6,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/biometric/biometric_service.dart';
 import '../../../../core/config/app_config.dart';
+import '../../../../core/services/push_notification_service.dart';
+import '../../../../core/storage/session_storage.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -15,6 +17,7 @@ import '../../domain/bloc/agent_home_bloc.dart';
 import '../../domain/bloc/agent_nav_cubit.dart';
 import '../../domain/bloc/agent_profile_bloc.dart';
 import '../../domain/bloc/commissions_bloc.dart';
+import '../../domain/bloc/notifications_bloc.dart';
 import 'agent_home_page.dart';
 import 'agent_profile_page.dart';
 import 'commissions_page.dart';
@@ -51,6 +54,11 @@ class AgentShellPage extends StatelessWidget {
                 ..add(const CommissionsRefreshRequested(silent: true)),
         ),
         BlocProvider(
+          create: (ctx) =>
+              NotificationsBloc(agentRepository: ctx.read<AgentRepository>())
+                ..add(const NotificationsLoaded(silent: true)),
+        ),
+        BlocProvider(
           create: (ctx) => AgentProfileBloc(
             authRepository: ctx.read<AuthRepository>(),
             biometricService: ctx.read<BiometricService>(),
@@ -72,16 +80,26 @@ class _AgentShellView extends StatefulWidget {
 class _AgentShellViewState extends State<_AgentShellView>
     with WidgetsBindingObserver {
   Timer? _liveTimer;
+  StreamSubscription<dynamic>? _pushSub;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _startLiveRefresh();
+    _ensurePushSubscription();
+    _pushSub = PushNotificationService.instance.onForegroundMessage
+        .listen((_) => _refreshSilently());
+  }
+
+  Future<void> _ensurePushSubscription() async {
+    final userId = await context.read<SessionStorage>().getUserId();
+    await PushNotificationService.instance.subscribeToUserTopic(userId);
   }
 
   @override
   void dispose() {
+    _pushSub?.cancel();
     _liveTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -101,6 +119,9 @@ class _AgentShellViewState extends State<_AgentShellView>
     context
         .read<CommissionsBloc>()
         .add(const CommissionsRefreshRequested(silent: true));
+    context
+        .read<NotificationsBloc>()
+        .add(const NotificationsLoaded(silent: true));
   }
 
   @override
@@ -116,6 +137,8 @@ class _AgentShellViewState extends State<_AgentShellView>
 
   @override
   Widget build(BuildContext context) {
+    // Abonne le shell (dont la BottomNavigationBar) aux changements de langue.
+    context.locale;
     return BlocBuilder<AgentNavCubit, AgentTab>(
       builder: (context, tab) {
         return Scaffold(

@@ -1,0 +1,219 @@
+{
+  "project_info": {
+    "project_number": "49798505343",
+    "project_id": "innovimpactafrica",
+    "storage_bucket": "innovimpactafrica.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:49798505343:android:51d6a4ad750815e1af304a",
+        "android_client_info": {
+          "package_name": "com.innovimpactafrica.atlantichorizon_housekeeping"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmcgkI6rXeKwvT8tJv-VYDZO8VKaT8Tc8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:49798505343:android:1574a891dbd70b28af304a",
+        "android_client_info": {
+          "package_name": "com.innovimpactafrica.clubpromo_marchand"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmcgkI6rXeKwvT8tJv-VYDZO8VKaT8Tc8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:49798505343:android:47a1fb25b7f8b137af304a",
+        "android_client_info": {
+          "package_name": "com.innovimpactafrica.clubpromocommercial"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmcgkI6rXeKwvT8tJv-VYDZO8VKaT8Tc8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:49798505343:android:7228151b3b899711af304a",
+        "android_client_info": {
+          "package_name": "com.innovimpactafrica.croneagent"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmcgkI6rXeKwvT8tJv-VYDZO8VKaT8Tc8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:49798505343:android:a0d64429401b50d1af304a",
+        "android_client_info": {
+          "package_name": "com.innovimpactafrica.cronemarchand"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmcgkI6rXeKwvT8tJv-VYDZO8VKaT8Tc8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:49798505343:android:f2c55d74e2589337af304a",
+        "android_client_info": {
+          "package_name": "com.innovimpactafrica.croneparticulier"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmcgkI6rXeKwvT8tJv-VYDZO8VKaT8Tc8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:49798505343:android:ddc14ea56c0a72e4af304a",
+        "android_client_info": {
+          "package_name": "com.innovimpactafrica.quickforms"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmcgkI6rXeKwvT8tJv-VYDZO8VKaT8Tc8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:49798505343:android:bb60fa5e8783bf68af304a",
+        "android_client_info": {
+          "package_name": "com.privateschooltransport.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmcgkI6rXeKwvT8tJv-VYDZO8VKaT8Tc8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:49798505343:android:eecb565773d45357af304a",
+        "android_client_info": {
+          "package_name": "com.wakana.club_promo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmcgkI6rXeKwvT8tJv-VYDZO8VKaT8Tc8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:49798505343:android:bb0810d3b4bcae81af304a",
+        "android_client_info": {
+          "package_name": "com.wakana.coopachat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmcgkI6rXeKwvT8tJv-VYDZO8VKaT8Tc8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:49798505343:android:d30bf4d0a89ab9b9af304a",
+        "android_client_info": {
+          "package_name": "com.wakana.secureforms"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmcgkI6rXeKwvT8tJv-VYDZO8VKaT8Tc8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

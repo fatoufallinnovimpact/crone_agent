@@ -12,8 +12,10 @@ import '../../data/models/cash_operation_type.dart';
 import '../../domain/bloc/agent_home_bloc.dart';
 import '../../domain/bloc/agent_nav_cubit.dart';
 import '../../domain/bloc/commissions_bloc.dart';
+import '../../domain/bloc/notifications_bloc.dart';
 import '../widgets/transaction_tile.dart';
 import 'cash_scan_qr_page.dart';
+import 'notifications_page.dart';
 import 'transaction_detail_page.dart';
 
 class AgentHomePage extends StatelessWidget {
@@ -51,6 +53,7 @@ class AgentHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.locale;
     return BlocBuilder<AgentHomeBloc, AgentHomeState>(
       builder: (context, state) {
         final agentProfile = state.agentProfile;
@@ -83,8 +86,22 @@ class AgentHomePage extends StatelessWidget {
                       name: name,
                       initials: initials.isEmpty ? 'AG' : initials,
                       agentCode: agentProfile?.agentCode,
+                      unreadNotifs: context.select<NotificationsBloc, int>(
+                        (bloc) => bloc.state.unreadCount,
+                      ),
                       onProfileTap: () =>
                           context.read<AgentNavCubit>().select(AgentTab.profile),
+                      onNotifTap: () {
+                        final notifBloc = context.read<NotificationsBloc>();
+                        Navigator.of(context).push(
+                          AppRoutes.slide(
+                            BlocProvider.value(
+                              value: notifBloc,
+                              child: const NotificationsPage(),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                     Padding(
                       padding: EdgeInsets.only(
@@ -251,13 +268,17 @@ class _HomeHeader extends StatelessWidget {
     required this.name,
     required this.initials,
     required this.agentCode,
+    required this.unreadNotifs,
     required this.onProfileTap,
+    required this.onNotifTap,
   });
 
   final String name;
   final String initials;
   final String? agentCode;
+  final int unreadNotifs;
   final VoidCallback onProfileTap;
+  final VoidCallback onNotifTap;
 
   @override
   Widget build(BuildContext context) {
@@ -310,6 +331,43 @@ class _HomeHeader extends StatelessWidget {
                     style: AppTextStyles.headerSubtitle,
                   ),
                 ],
+              ),
+            ),
+          ),
+          Material(
+            color: AppColors.headerIconBg,
+            borderRadius: BorderRadius.circular(AppDimens.radius10),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onNotifTap,
+              child: SizedBox(
+                width: AppDimens.iconButton,
+                height: AppDimens.iconButton,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    const Center(
+                      child: Icon(
+                        Icons.notifications_none_rounded,
+                        color: AppColors.white,
+                        size: AppDimens.icon22,
+                      ),
+                    ),
+                    if (unreadNotifs > 0)
+                      Positioned(
+                        top: AppDimens.space6,
+                        right: AppDimens.space6,
+                        child: Container(
+                          width: AppDimens.notifDot,
+                          height: AppDimens.notifDot,
+                          decoration: const BoxDecoration(
+                            color: AppColors.danger,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -427,6 +485,7 @@ class _AccountDetailSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.locale;
     return BlocBuilder<AgentHomeBloc, AgentHomeState>(
       builder: (context, state) {
         final account = state.primaryAccount;

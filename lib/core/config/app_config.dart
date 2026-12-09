@@ -12,6 +12,7 @@ class AppConfig {
   static const String headerAccept = 'Accept';
   static const String headerContentType = 'Content-Type';
   static const String headerAuthorization = 'Authorization';
+  static const String headerRefreshToken = 'X-Refresh-Token';
   static const String mimeJson = 'application/json';
   static const String defaultTokenType = 'Bearer';
 
@@ -37,6 +38,30 @@ class AppConfig {
   static const String receiptChannelSms = 'SMS';
   static const String receiptChannelEmail = 'EMAIL';
   static const String mimePdf = 'application/pdf';
+  static const String mimeMultipart = 'multipart/form-data';
+
+  // eKYC (identique à Crone Marchand)
+  static const String headerKycApiKey = 'X-API-KEY';
+  static const String headerKycApiSecret = 'X-API-SECRET';
+  static const String kycApiKey = 'ek_live_byAQYwHl21ME2YhB';
+  static const String kycApiSecret = '0zmxxCrOmd3YwVfq88QkUCaLrfAk8tMdsLoX96tFaYg';
+  static const String kycDefaultNationality = 'SN';
+  static const String kycDocFront = 'ID_CARD_FRONT';
+  static const String kycDocBack = 'ID_CARD_BACK';
+  static const String kycDocSelfie = 'SELFIE';
+  static const String kycCoreDocFront = 'CNI_RECTO';
+  static const String kycCoreDocBack = 'CNI_VERSO';
+  static const String kycCoreDocSelfie = 'SELFIE';
+  static const String kycTargetLevelVerified = 'VERIFIED';
+  static const Duration kycTimeout = Duration(seconds: 30);
+
+  // Push notifications (même convention que Crone Marchand)
+  static const String fcmUserTopicPrefix = 'crone_user_';
+  static const String notificationChannelId = 'crone_high_importance';
+  static const String notificationChannelName = 'Notifications Crone';
+  static const String notificationChannelDescription =
+      'Notifications importantes de Crone Agent';
+  static const String notificationAndroidIcon = '@mipmap/ic_launcher';
 
   // Localisation
   static const String translationsPath = 'assets/translations';

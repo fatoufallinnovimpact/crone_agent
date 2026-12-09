@@ -22,6 +22,7 @@ class CommissionsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.locale;
     return BlocConsumer<CommissionsBloc, CommissionsState>(
       listenWhen: (prev, curr) => prev.status != curr.status,
       listener: (context, state) {

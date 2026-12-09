@@ -11,6 +11,7 @@ class AppDimens {
   static const double space12 = 12;
   static const double space14 = 14;
   static const double space16 = 16;
+  static const double space18 = 18;
   static const double space20 = 20;
   static const double space24 = 24;
   static const double space32 = 32;
@@ -28,6 +29,7 @@ class AppDimens {
   static const double radius20 = 20;
   static const double radius24 = 24;
   static const double radiusPill = 30;
+  static const double radiusFull = 100;
   static const double radiusLandingCard = 36;
   static const double radiusLandingButton = 14;
 
@@ -42,6 +44,7 @@ class AppDimens {
 
   // Bordures
   static const double borderThin = 1;
+  static const double borderMedium = 2;
   static const double strokeLoader = 2.4;
 
   // Composants

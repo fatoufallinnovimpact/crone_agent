@@ -47,4 +47,17 @@ class JwtUtils {
         .toUpperCase();
     return singleRole == _roleAgent || singleRole == _roleAgentPrefixed;
   }
+
+  /// Indique si le JWT est expiré ou expire dans moins de [margin].
+  static bool isExpiredOrExpiringSoon(
+    String? token, {
+    Duration margin = const Duration(minutes: 2),
+  }) {
+    final payload = decodePayload(token);
+    if (payload == null) return true;
+    final exp = payload['exp'];
+    if (exp is! int) return false;
+    final expiresAt = DateTime.fromMillisecondsSinceEpoch(exp * 1000, isUtc: true);
+    return DateTime.now().toUtc().add(margin).isAfter(expiresAt);
+  }
 }

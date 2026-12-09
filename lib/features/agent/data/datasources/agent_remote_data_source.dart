@@ -11,6 +11,7 @@ import '../models/agent_profile_model.dart';
 import '../models/agent_transaction_model.dart';
 import '../models/cash_operation_result_model.dart';
 import '../models/commission_item_model.dart';
+import '../models/notification_item_model.dart';
 import '../models/qr_scan_result_model.dart';
 
 /// Appels HTTP du module Agents.
@@ -254,6 +255,36 @@ class AgentRemoteDataSource {
         ApiEndpoints.transactionReceiptSend(transactionId),
         data: {'channel': channel},
       );
+    } on DioException catch (e) {
+      throw ApiException.fromDio(e);
+    }
+  }
+
+  /// GET /notifications (paginées)
+  Future<List<NotificationItemModel>> getNotifications({
+    int page = 0,
+    int size = AppConfig.transactionsPageSize,
+  }) async {
+    try {
+      final res = await _client.dio.get(
+        ApiEndpoints.notifications,
+        queryParameters: {
+          'page': page,
+          'size': size,
+          'sortBy': 'createdAt',
+          'sortDirection': 'desc',
+        },
+      );
+      return NotificationItemModel.listFromEnvelope(res.data);
+    } on DioException catch (e) {
+      throw ApiException.fromDio(e);
+    }
+  }
+
+  /// PATCH /notifications/{notificationId}/read
+  Future<void> markNotificationRead(String notificationId) async {
+    try {
+      await _client.dio.patch(ApiEndpoints.notificationMarkRead(notificationId));
     } on DioException catch (e) {
       throw ApiException.fromDio(e);
     }

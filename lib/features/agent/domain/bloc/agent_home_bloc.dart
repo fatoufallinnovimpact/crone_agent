@@ -35,6 +35,13 @@ class AgentBalanceVisibilityToggled extends AgentHomeEvent {
   const AgentBalanceVisibilityToggled();
 }
 
+class AgentHomeUserUpdated extends AgentHomeEvent {
+  const AgentHomeUserUpdated(this.user);
+  final UserProfileModel user;
+  @override
+  List<Object?> get props => [user];
+}
+
 // ── State ────────────────────────────────────────────────────────────────────
 enum AgentHomeStatus { initial, loading, loaded, failure }
 
@@ -134,6 +141,9 @@ class AgentHomeBloc extends Bloc<AgentHomeEvent, AgentHomeState> {
     on<AgentHomeLoaded>(_onLoaded);
     on<AgentAccountDetailRequested>(_onAccountDetail);
     on<AgentBalanceVisibilityToggled>(_onToggleBalance);
+    on<AgentHomeUserUpdated>(
+      (event, emit) => emit(state.copyWith(user: event.user)),
+    );
   }
 
   final AuthRepository _auth;

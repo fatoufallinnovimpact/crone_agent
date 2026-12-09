@@ -35,6 +35,18 @@ class ApiException extends Equatable implements Exception {
       } else if (err is String && err.isNotEmpty) {
         serverMessage = err;
       }
+      final fieldErrors = body['errors'] ?? body['fieldErrors'];
+      if (fieldErrors is Map && fieldErrors.isNotEmpty) {
+        final detail = fieldErrors.values.map((v) => v.toString()).join(' • ');
+        serverMessage = serverMessage != null
+            ? '$serverMessage ($detail)'
+            : detail;
+      } else if (fieldErrors is List && fieldErrors.isNotEmpty) {
+        final detail = fieldErrors.map((v) => v.toString()).join(' • ');
+        serverMessage = serverMessage != null
+            ? '$serverMessage ($detail)'
+            : detail;
+      }
     }
 
     if (errorCode == _biometricErrorCode) {

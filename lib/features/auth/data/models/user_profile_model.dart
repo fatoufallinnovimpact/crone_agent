@@ -8,7 +8,9 @@ class UserProfileModel extends Equatable {
     required this.lastName,
     this.phone,
     this.email,
+    this.gender,
     this.dateOfBirth,
+    this.address,
     this.status,
     this.kycLevel,
     this.kycStatus,
@@ -23,7 +25,9 @@ class UserProfileModel extends Equatable {
   final String lastName;
   final String? phone;
   final String? email;
+  final String? gender;
   final String? dateOfBirth;
+  final String? address;
   final String? status;
   final String? kycLevel;
   final String? kycStatus;
@@ -57,7 +61,9 @@ class UserProfileModel extends Equatable {
       lastName: json['lastName']?.toString().trim() ?? '',
       phone: json['phone']?.toString(),
       email: json['email']?.toString(),
+      gender: json['gender']?.toString(),
       dateOfBirth: json['dateOfBirth']?.toString(),
+      address: json['address']?.toString(),
       status: json['status']?.toString(),
       kycLevel: json['kycLevel']?.toString(),
       kycStatus: json['kycStatus']?.toString(),
@@ -84,10 +90,13 @@ class UserProfileModel extends Equatable {
         lastName,
         phone,
         email,
+        gender,
         dateOfBirth,
+        address,
         status,
         kycLevel,
         kycStatus,
+        preferredLanguage,
         country,
         hasAvatar,
       ];
