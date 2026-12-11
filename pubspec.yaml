@@ -2,7 +2,7 @@ name: crone_agent
 description: "Crone Agent — application agent distributeur (cash-in, cash-out, commissions)."
 publish_to: 'none'
 
-version: 1.0.0+2
+version: 1.0.0+3
 
 environment:
   sdk: ^3.12.2
